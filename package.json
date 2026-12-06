@@ -1,0 +1,17 @@
+{
+  "name": "consent-photo-share",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Consent-first photo sharing. A friend agrees on screen before the camera starts, and a photo is sent only after they tap Send.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/app.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

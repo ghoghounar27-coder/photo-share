@@ -1,0 +1,11 @@
+services:
+  consent-photo-share:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      OWNER_NAME: the owner
+      TRUST_PROXY: "0"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

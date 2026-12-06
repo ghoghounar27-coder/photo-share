@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#efeae2">
+  <title>{{TITLE}}</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="wrap wide" id="gallery" data-gallery-path="/g/{{GALLERY_TOKEN}}">
+    <p class="brand">Send a photo</p>
+    <header>
+      <h1>
+        <span class="en">Photos people sent you</span>
+        <span class="ur" lang="ur" dir="rtl">لوگوں کی بھیجی ہوئی تصاویر</span>
+      </h1>
+      <p>Newest first. A photo shows up here only after someone agrees and taps Send.</p>
+      <p class="ur" lang="ur" dir="rtl">نئی تصویر اوپر ہوگی۔ تصویر تبھی آتی ہے جب وہ شخص اجازت دے اور بھیجیں دبائے۔</p>
+    </header>
+
+    <section class="box warn">
+      <p><strong>Keep this page private.</strong> Anyone with this page's address can see every photo. This is not the link you send to a friend.</p>
+      <p class="ur" lang="ur" dir="rtl">اس صفحے کو نجی رکھیں۔ اس پتے والا ہر شخص ساری تصاویر دیکھ سکتا ہے۔ یہ دوست والا لنک نہیں ہے۔</p>
+    </section>
+
+    <section class="box share">
+      <h2>
+        <span class="en">Link for a friend</span>
+        <span class="ur" lang="ur" dir="rtl">دوست کے لیے لنک</span>
+      </h2>
+      <p>Send this only to someone you are asking for a photo. They see a consent screen first. Their camera stays off until they tap Allow, and the photo is sent only if they tap Send.</p>
+      <p class="ur" lang="ur" dir="rtl">یہ لنک صرف اس شخص کو بھیجیں جس سے آپ تصویر مانگ رہے ہیں۔ کیمرا تب تک بند رہتا ہے جب تک وہ اجازت نہ دیں، اور تصویر تبھی جاتی ہے جب وہ بھیجیں۔</p>
+      <label for="share-url">
+        <span class="en">Friend link</span>
+        <span class="ur" lang="ur" dir="rtl">دوست کا لنک</span>
+      </label>
+      <textarea id="share-url" class="url" readonly rows="3" spellcheck="false">{{SHARE_URL}}</textarea>
+      <div class="actions">
+        <button id="copy" type="button" class="btn primary">
+          <span class="en">Copy link</span>
+          <span class="ur" lang="ur" dir="rtl">لنک کاپی کریں</span>
+        </button>
+      </div>
+      <p id="copy-status" role="status"></p>
+      <p><a id="preview-share" href="{{SHARE_URL}}" target="_blank" rel="noopener noreferrer">See the page your friend will see</a></p>
+      <div{{ROTATE_WRAP_ATTR}}>
+        <button id="rotate" type="button" class="btn ghost">
+          <span class="en">Generate new link</span>
+          <span class="ur" lang="ur" dir="rtl">نیا لنک بنائیں</span>
+        </button>
+        <p id="rotate-status" role="status"></p>
+      </div>
+      <p id="rotate-pinned"{{ROTATE_PIN_ATTR}}>The friend link is set on the server (SHARE_TOKEN). This page cannot change it.</p>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span class="en">Your name</span>
+        <span class="ur" lang="ur" dir="rtl">آپ کا نام</span>
+      </h2>
+      <p>Friends will read: “If you allow the camera, one photo of you will be taken and sent to <bdi class="name" id="name-preview">{{OWNER_NAME}}</bdi>.”</p>
+      <p class="ur" lang="ur" dir="rtl">دوست یہ پڑھیں گے: تصویر <bdi class="name" id="name-preview-ur">{{OWNER_NAME}}</bdi> کو بھیجی جائے گی۔</p>
+      <form id="name-form"{{NAME_FORM_ATTR}}>
+        <label for="owner-name">
+          <span class="en">Name shown to friends</span>
+          <span class="ur" lang="ur" dir="rtl">دوستوں کو نظر آنے والا نام</span>
+        </label>
+        <input id="owner-name" class="text" name="ownerName" maxlength="60" autocomplete="name" value="{{OWNER_NAME}}">
+        <div class="actions">
+          <button type="submit" class="btn primary">
+            <span class="en">Save name</span>
+            <span class="ur" lang="ur" dir="rtl">نام محفوظ کریں</span>
+          </button>
+        </div>
+      </form>
+      <p id="name-pinned"{{NAME_PIN_ATTR}}>The name is set on the server (OWNER_NAME). This page cannot change it.</p>
+      <p id="name-status" role="status"></p>
+    </section>
+
+    <section>
+      <h2>
+        <span class="en">Received photos</span>
+        <span class="ur" lang="ur" dir="rtl">موصول تصاویر</span>
+      </h2>
+      <p id="count">{{PHOTO_COUNT}}</p>
+      <p id="empty"{{EMPTY_ATTR}}>No photos yet. Share the friend link above. A photo appears here only after someone agrees and taps Send.</p>
+      <p id="empty-ur" class="ur" lang="ur" dir="rtl"{{EMPTY_ATTR}}>ابھی کوئی تصویر نہیں۔ اوپر والا لنک بھیجیں۔ تصویر تب آئے گی جب وہ شخص اجازت دے اور بھیجیں۔</p>
+      <ul id="photo-list" class="photo-list">{{PHOTO_ITEMS}}</ul>
+    </section>
+
+    <footer>
+      <p>Share the friend link, not this gallery page.</p>
+      <p class="ur" lang="ur" dir="rtl">دوست والا لنک بھیجیں، یہ گیلری والا صفحہ نہیں۔</p>
+    </footer>
+  </div>
+  <script src="/static/gallery.js"></script>
+</body>
+</html>

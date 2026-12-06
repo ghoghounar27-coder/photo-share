@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#efeae2">
+  <title>{{TITLE}}</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-upload-path="/s/{{SHARE_TOKEN}}/photo" data-stage="consent">
+  <div class="wrap">
+    <p class="brand">Send a photo</p>
+    <p class="eyebrow">Consent required · اجازت ضروری ہے</p>
+    <main class="card" id="flow">
+      <section id="stage-consent" class="stage">
+        <h1 class="say">If you allow the camera, one photo of you will be taken and sent to <bdi class="name">{{OWNER_NAME}}</bdi>.</h1>
+        <p class="say-ur ur" lang="ur" dir="rtl">اگر آپ کیمرے کی اجازت دیتے ہیں، تو آپ کی ایک تصویر لی جائے گی اور <bdi class="name">{{OWNER_NAME}}</bdi> کو بھیج دی جائے گی۔</p>
+        <p class="say-roman">Agar aap camera ki ijazat dete hain, to aap ki ek tasveer li jayegi aur <bdi class="name">{{OWNER_NAME}}</bdi> ko bhej di jayegi.</p>
+        <p class="clarify">Allow turns the camera on. It does not send a photo by itself.</p>
+        <p class="clarify ur" lang="ur" dir="rtl">اجازت سے صرف کیمرا چلتا ہے۔ تصویر خود بخود نہیں بھیجی جاتی۔</p>
+        <p class="roman">Ijazat se sirf camera chalta hai. Tasveer khud ba khud nahi bheji jati.</p>
+        <div class="actions">
+          <button id="allow" type="button" class="btn primary">
+            <span class="en">Allow and send my photo</span>
+            <span class="ur" lang="ur" dir="rtl">اجازت دیں اور میری تصویر بھیجیں</span>
+            <span class="roman">Ijazat dein aur meri tasveer bhejein</span>
+          </button>
+          <button id="decline" type="button" class="btn ghost">
+            <span class="en">No thanks</span>
+            <span class="ur" lang="ur" dir="rtl">نہیں، شکریہ</span>
+            <span class="roman">Nahi, shukriya</span>
+          </button>
+        </div>
+        <noscript>
+          <p class="warn box">JavaScript is off, so this page cannot use the camera. No photo will be taken.</p>
+        </noscript>
+      </section>
+
+      <section id="stage-preview" class="stage" hidden>
+        <h1>
+          <span class="en">Camera is on</span>
+          <span class="ur" lang="ur" dir="rtl">کیمرا چل رہا ہے</span>
+        </h1>
+        <p class="pill">Live — not sent</p>
+        <p>This is a live view from your camera. Nothing is sent while you look at it.</p>
+        <p class="ur" lang="ur" dir="rtl">یہ آپ کے کیمرے کا براہ راست منظر ہے۔ دیکھتے وقت کچھ نہیں بھیجا جاتا۔</p>
+        <video id="preview" class="preview" playsinline muted aria-label="Live camera preview. Nothing is sent yet."></video>
+        <p id="preview-error" class="error" hidden>
+          <span class="en">Could not take a photo from this preview. Nothing was sent.</span>
+          <span class="ur" lang="ur" dir="rtl">اس پیش منظر سے تصویر نہیں بن سکی۔ کچھ نہیں بھیجا گیا۔</span>
+        </p>
+        <div class="actions">
+          <button id="take" type="button" class="btn primary">
+            <span class="en">Take photo</span>
+            <span class="ur" lang="ur" dir="rtl">تصویر لیں</span>
+          </button>
+          <button id="stop" type="button" class="btn ghost">
+            <span class="en">Stop — don't send</span>
+            <span class="ur" lang="ur" dir="rtl">رکیں — نہ بھیجیں</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="stage-review" class="stage" hidden>
+        <h1>
+          <span class="en">Send this photo?</span>
+          <span class="ur" lang="ur" dir="rtl">کیا یہ تصویر بھیجیں؟</span>
+        </h1>
+        <p>This is the photo that will be sent to <bdi class="name">{{OWNER_NAME}}</bdi>. It is not sent until you tap Send this photo.</p>
+        <p class="ur" lang="ur" dir="rtl">یہ وہ تصویر ہے جو <bdi class="name">{{OWNER_NAME}}</bdi> کو جائے گی۔ جب تک آپ بھیجیں نہ دبائیں، یہ نہیں جاتی۔</p>
+        <img id="shot" class="shot" alt="The photo you took. It has not been sent yet.">
+        <p id="send-error" class="error" hidden>
+          <span class="en">This photo was not sent. Check your connection and tap Send this photo to try again.</span>
+          <span class="ur" lang="ur" dir="rtl">یہ تصویر نہیں بھیجی گئی۔ کنکشن دیکھیں اور دوبارہ بھیجیں۔</span>
+        </p>
+        <div class="actions">
+          <button id="send" type="button" class="btn primary">
+            <span class="en">Send this photo</span>
+            <span class="ur" lang="ur" dir="rtl">یہ تصویر بھیجیں</span>
+          </button>
+          <button id="retake" type="button" class="btn ghost">
+            <span class="en">Retake</span>
+            <span class="ur" lang="ur" dir="rtl">دوبارہ لیں</span>
+          </button>
+          <button id="discard" type="button" class="btn ghost">
+            <span class="en">Don't send</span>
+            <span class="ur" lang="ur" dir="rtl">نہ بھیجیں</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="stage-done" class="stage" hidden>
+        <h1>
+          <span class="en">Sent</span>
+          <span class="ur" lang="ur" dir="rtl">بھیج دی گئی</span>
+        </h1>
+        <p>This photo was sent to <bdi class="name">{{OWNER_NAME}}</bdi>.</p>
+        <p class="ur" lang="ur" dir="rtl">یہ تصویر <bdi class="name">{{OWNER_NAME}}</bdi> کو بھیج دی گئی ہے۔</p>
+        <p class="roman">Yeh tasveer <bdi class="name">{{OWNER_NAME}}</bdi> ko bhej di gayi hai.</p>
+        <p>You can close this page. The camera is off.</p>
+      </section>
+
+      <section id="stage-declined" class="stage" hidden>
+        <h1>
+          <span class="en">Nothing was sent</span>
+          <span class="ur" lang="ur" dir="rtl">کچھ نہیں بھیجا گیا</span>
+        </h1>
+        <p>Nothing was sent to <bdi class="name">{{OWNER_NAME}}</bdi>.</p>
+        <p id="declined-detail">No photo was taken.</p>
+        <p class="ur" lang="ur" dir="rtl"><bdi class="name">{{OWNER_NAME}}</bdi> کو کوئی تصویر نہیں بھیجی گئی۔</p>
+        <p class="roman"><bdi class="name">{{OWNER_NAME}}</bdi> ko koi tasveer nahi bheji gayi.</p>
+      </section>
+
+      <section id="stage-error" class="stage" hidden>
+        <h1>
+          <span class="en">No photo was sent</span>
+          <span class="ur" lang="ur" dir="rtl">کوئی تصویر نہیں بھیجی گئی</span>
+        </h1>
+        <p id="error-detail" class="error"></p>
+        <p class="ur" lang="ur" dir="rtl">کچھ نہیں بھیجا گیا۔</p>
+        <div class="actions">
+          <button id="error-back" type="button" class="btn ghost">
+            <span class="en">Back</span>
+            <span class="ur" lang="ur" dir="rtl">واپس</span>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>A photo is taken only after you tap Allow, and it is sent only after you tap Send.</p>
+      <p class="ur" lang="ur" dir="rtl">تصویر صرف اجازت کے بعد لی جاتی ہے، اور صرف بھیجنے کے بعد جاتی ہے۔</p>
+    </footer>
+  </div>
+  <script src="/static/consent.js"></script>
+</body>
+</html>
